@@ -292,6 +292,15 @@ public:
         warn("includeAlgebraicInErrorTest");
     }
 
+    //! Enable or disable non-negative constraints (y_i >= 0) on all solution
+    //! components, enforced via the integrator's constraint-handling support
+    //! (e.g. CVodeSetConstraints). Only safe for systems whose every state
+    //! variable is physically non-negative. Default: not supported.
+    //! @param nonneg  if true, constrain all components to be >= 0
+    virtual void setNonNegativeConstraints(bool nonneg) {
+        warn("setNonNegativeConstraints");
+    }
+
 protected:
     //! Pointer to preconditioner object used in integration which is
     //! set by setPreconditioner and initialized inside of
