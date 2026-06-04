@@ -3368,3 +3368,33 @@ class TestSteadySolver:
                     assert msg in out
                 else:
                     assert msg not in out
+
+
+class TestNonNegativeConstraints:
+    """Non-negative constraints (CVodeSetConstraints) on ReactorNet."""
+
+    def test_property_settable_and_integrates(self):
+        gas = ct.Solution("h2o2.yaml")
+        gas.TPX = 900.0, ct.one_atm, "H2:2, O2:1, AR:4"
+        r = ct.IdealGasReactor(gas, clone=False)
+        net = ct.ReactorNet([r])
+        net.nonnegative_constraints = True
+        # Integration must run to completion without raising.
+        net.advance(1e-3)
+        # All mass fractions remain non-negative.
+        assert (r.contents.Y >= -1e-14).all()
+
+    def test_default_off_matches_unconstrained(self):
+        def run(nonneg):
+            gas = ct.Solution("h2o2.yaml")
+            gas.TPX = 900.0, ct.one_atm, "H2:2, O2:1, AR:4"
+            r = ct.IdealGasReactor(gas, clone=False)
+            net = ct.ReactorNet([r])
+            if nonneg:
+                net.nonnegative_constraints = True
+            net.advance(1e-3)
+            return r.contents.Y.copy()
+        # Enabling constraints on an all-positive system should give the
+        # same answer (within integration tolerance) as leaving it off.
+        import numpy as np
+        np.testing.assert_allclose(run(False), run(True), rtol=1e-4, atol=1e-10)
