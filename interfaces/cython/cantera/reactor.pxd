@@ -22,6 +22,7 @@ cdef extern from "cantera/numerics/Integrator.h" namespace "Cantera":
         void setMaxNonlinConvFailures(int) except +translate_exception
         cbool algebraicInErrorTest()
         void includeAlgebraicInErrorTest(cbool) except +translate_exception
+        void setNonNegativeConstraints(cbool) except +translate_exception
 
 
 cdef extern from "cantera/zerodim.h" namespace "Cantera":
