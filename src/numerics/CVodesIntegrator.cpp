@@ -119,6 +119,9 @@ CVodesIntegrator::~CVodesIntegrator()
     if (m_dky) {
         N_VDestroy_Serial(m_dky);
     }
+    if (m_constraints) {
+        N_VDestroy_Serial(m_constraints);
+    }
     if (m_yS) {
         #if SUNDIALS_VERSION_MAJOR >= 6
             N_VDestroyVectorArray(m_yS, static_cast<int>(m_np));
@@ -328,6 +331,21 @@ void CVodesIntegrator::initialize(double t0, FuncEval& func)
         flag = CVodeSetSensParams(m_cvode_mem, func.m_sens_params.data(),
                                   func.m_paramScales.data(), NULL);
         checkError(flag, "initialize", "CVodeSetSensParams");
+    }
+    if (m_nonneg_constraints) {
+        if (m_constraints) {
+            N_VDestroy_Serial(m_constraints);
+        }
+        m_constraints = newNVector(m_neq, m_sundials_ctx);
+        // Constraint value 1.0 enforces y_i >= 0 for all components (0 is
+        // allowed). The caller (via setNonNegativeConstraints) is responsible
+        // for ensuring every state variable is physically non-negative — true
+        // for IdealGas reactors (energy variable is temperature) but NOT for
+        // the base Reactor (energy variable is total internal energy, which
+        // can be negative).
+        N_VConst(1.0, m_constraints);
+        flag = CVodeSetConstraints(m_cvode_mem, m_constraints);
+        checkError(flag, "initialize", "CVodeSetConstraints");
     }
     applyOptions();
 }
