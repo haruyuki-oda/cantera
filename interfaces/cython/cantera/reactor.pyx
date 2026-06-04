@@ -1852,6 +1852,20 @@ cdef class ReactorNet:
     def include_algebraic_in_error_test(self, pybool yesno):
         self.net.integrator().includeAlgebraicInErrorTest(yesno)
 
+    property nonnegative_constraints:
+        """
+        If ``True``, all solution components are constrained to be
+        non-negative (``y_i >= 0``) during integration via
+        ``CVodeSetConstraints``. This is only safe for reactor types whose
+        state variables are all physically non-negative (e.g.
+        `IdealGasReactor`, `IdealGasConstPressureReactor`, whose energy
+        variable is temperature). Do NOT enable it for reactor types whose
+        energy variable can be negative (base `Reactor`, total internal
+        energy). Write-only; default ``False``.
+        """
+        def __set__(self, pybool nonneg):
+            self.net.integrator().setNonNegativeConstraints(nonneg)
+
     @property
     def max_order(self):
         """
