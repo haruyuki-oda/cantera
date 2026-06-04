@@ -72,6 +72,10 @@ public:
     }
     double sensitivity(size_t k, size_t p) override;
 
+    void setNonNegativeConstraints(bool nonneg) override {
+        m_nonneg_constraints = nonneg;
+    }
+
     //! Returns a string listing the weighted error estimates associated
     //! with each solution component.
     //! This information can be used to identify which variables are
@@ -112,6 +116,11 @@ private:
 
     N_Vector m_abstol = nullptr;
     N_Vector m_dky = nullptr;
+    //! Constraint vector for CVodeSetConstraints (all 1.0 => y_i >= 0).
+    //! Allocated in initialize() only when m_nonneg_constraints is true.
+    N_Vector m_constraints = nullptr;
+    //! Whether non-negative constraints are enabled for all components
+    bool m_nonneg_constraints = false;
     string m_type = "DENSE";
     int m_itol;
     int m_method;
