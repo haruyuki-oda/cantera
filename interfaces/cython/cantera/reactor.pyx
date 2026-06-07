@@ -7,6 +7,7 @@ from cython.operator cimport dereference as deref
 import numpy as np
 
 from ._utils cimport pystr, stringify, comp_map, py_to_anymap, anymap_to_py
+from ._utils import CanteraError
 from .delegator cimport *
 from .drawnetwork import *
 
