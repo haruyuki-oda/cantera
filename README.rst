@@ -2,7 +2,44 @@
 
 |cantera|
 
-|doi| |codecov| |ci| |release|
+|doi|
+
+
+About this fork (Cantera-nonneg)
+================================
+
+**This is an unofficial fork of Cantera. It is not affiliated with or endorsed by
+the Cantera developers.**
+
+- Version: 1.0.0 (tag ``nonneg-v1.0.0``)
+- DOI: `10.5281/zenodo.23149291 <https://doi.org/10.5281/zenodo.23149291>`_
+- Derived from: upstream ``Cantera/cantera`` main at commit
+  `a6a341edf <https://github.com/Cantera/cantera/tree/a6a341edfec8b8d68ba798b27142a7b461951cf1>`_
+  (development version 3.2.0a4, 2025-10-09)
+
+This fork adds an optional non-negativity constraint (``y_i >= 0`` on all state
+components) for the CVODES integrator used by ``ReactorNet``. It is meant to
+mitigate abrupt changes that drive surface coverages to unphysical negative values
+(``y_i < 0``) along the transient integration path toward the steady state of
+continuously stirred tank reactor (CSTR) models. Enable it with the write-only
+Python property ``ReactorNet.nonnegative_constraints`` (C++:
+``Integrator::setNonNegativeConstraints``), which calls ``CVodeSetConstraints``.
+It is only safe for reactor types whose state variables are all physically
+non-negative (e.g. ``IdealGasReactor``, ``IdealGasConstPressureReactor``); do not
+enable it for the base ``Reactor``, whose energy variable can be negative.
+Everything else is identical to upstream Cantera.
+
+Citation: please cite this fork using ``CITATION.cff`` and also cite upstream
+Cantera (Goodwin et al., `10.5281/zenodo.14455267
+<https://doi.org/10.5281/zenodo.14455267>`_). Report issues with the
+non-negativity feature at https://github.com/haruyuki-oda/cantera, not on the
+upstream tracker.
+
+The release archive bundles the git submodules (SUNDIALS, Eigen, fmt, yaml-cpp,
+HighFive, googletest, doxygen-awesome-css, cantera-example-data) with their
+license files. The pip and conda-forge packages referenced below install
+upstream Cantera, not this fork; build this fork from source. The upstream README follows unchanged below, except for the
+removal of badges that referred to upstream builds and releases.
 
 
 What is Cantera?
@@ -32,8 +69,6 @@ using the following MyBinder link:
 
 Installation
 ============
-
-|pip| |conda-forge|
 
 `Installation instructions for the current release of Cantera
 <https://cantera.org/stable/install/index.html>`_ are available from the main `Cantera
@@ -105,11 +140,6 @@ Users' Group
 The `Cantera Users' Group <https://groups.google.com/group/cantera-users>`_ is a
 message board/mailing list for discussions amongst Cantera users.
 
-Continuous Integration Status
-=============================
-
-|ci|
-
 NumFOCUS
 ========
 
@@ -129,21 +159,6 @@ development of Cantera through NumFOCUS.
     :width: 675px
     :align: middle
 
-.. |ci| image:: https://github.com/Cantera/cantera/workflows/CI/badge.svg
-    :target: https://github.com/Cantera/cantera/actions?query=workflow%3ACI+event%3Apush
+.. |doi| image:: https://zenodo.org/badge/DOI/10.5281/zenodo.23149291.svg
+   :target: https://doi.org/10.5281/zenodo.23149291
 
-.. |doi| image:: https://zenodo.org/badge/DOI/10.5281/zenodo.14455267.svg
-   :target: https://doi.org/10.5281/zenodo.14455267
-
-.. |codecov| image:: https://img.shields.io/codecov/c/github/Cantera/cantera/main.svg
-   :target: https://codecov.io/gh/Cantera/cantera?branch=main
-
-.. |release| image:: https://img.shields.io/github/release/cantera/cantera.svg
-   :target: https://github.com/Cantera/cantera/releases
-   :alt: GitHub release
-
-.. |pip| image:: https://img.shields.io/pypi/v/cantera
-   :target: https://pypi.org/project/Cantera/
-
-.. |conda-forge| image:: https://img.shields.io/conda/v/conda-forge/cantera
-   :target: https://anaconda.org/conda-forge/cantera

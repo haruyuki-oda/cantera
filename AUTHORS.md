@@ -61,6 +61,7 @@ update, please report on Cantera's
 - **Christopher Neal** [@wandadars](https://github.com/wandadars)
 - **Kyle Niemeyer** [@kyleniemeyer](https://github.com/kyleniemeyer) - Oregon State University
 - **Paul Northrop** [@pwcnorthrop](https://github.com/pwcnorthrop)
+- **Haruyuki Oda** [@haruyuki-oda](https://github.com/haruyuki-oda) - Waseda University; National Institute for Materials Science (Cantera-nonneg fork: non-negative state constraints)
 - **Chris Pilko** [@cpilko](https://github.com/cpilko)
 - **Sebastian Pinnau** [@spinnau](https://github.com/spinnau)
 - **Matthew Quiram** [@mquiram](https://github.com/mquiram) - Massachusetts Institute of Technology

@@ -54,3 +54,7 @@ environment.y*
 coverage/
 coverage.info
 .coverage
+
+# Zenodo upload drafts and archives (regenerable)
+znd_form/
+dist/

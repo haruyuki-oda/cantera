@@ -1,21 +1,56 @@
 cff-version: "1.2.0"
-message: If you use this software, please cite it as below.
+message: >-
+  If you use this software, please cite it as below, and please also cite
+  upstream Cantera (see references).
+type: software
+title: "Cantera-nonneg: Cantera fork with non-negative state constraints for CVODES reactor network integration"
+abstract: >-
+  Unofficial fork of Cantera, derived from upstream main at commit a6a341edf
+  (development version 3.2.0a4, 2025-10-09). It adds an optional
+  non-negativity constraint (y_i >= 0 on all state components) for the
+  CVODES integrator used by ReactorNet, to mitigate abrupt changes that drive
+  surface coverages to unphysical negative values along the transient
+  integration path toward CSTR steady state. Enable it with the Python
+  property ReactorNet.nonnegative_constraints.
+version: "1.0.0"
+doi: "10.5281/zenodo.23149291"
+license: BSD-3-Clause
+repository-code: "https://github.com/haruyuki-oda/cantera"
 authors:
-- family-names: Goodwin
-  given-names: David G.
-- family-names: Moffat
-  given-names: Harry K.
-  orcid: https://orcid.org/0000-0003-0713-2295
-- family-names: Schoegl
-  given-names: Ingmar
-  orcid: https://orcid.org/0000-0001-5604-5142
-- family-names: Speth
-  given-names: Raymond L.
-  orcid: https://orcid.org/0000-0002-8941-4554
-- family-names: Weber
-  given-names: Bryan W.
-  orcid: https://orcid.org/0000-0003-0815-9270
-title: "Cantera: An Object-oriented Software Toolkit for Chemical Kinetics, Thermodynamics, and Transport Processes"
-version: "3.1.0"
-doi: 10.5281/zenodo.14455267
-date-released: 2024-12-14
+- family-names: Oda
+  given-names: Haruyuki
+  orcid: "https://orcid.org/0000-0002-8181-9856"
+  affiliation: "Waseda University; National Institute for Materials Science"
+keywords:
+- cantera
+- chemical kinetics
+- CVODES
+- SUNDIALS
+- non-negativity constraint
+- continuously stirred tank reactor
+- surface coverage
+- microkinetics
+- heterogeneous catalysis
+references:
+- type: software
+  title: "Cantera: An Object-oriented Software Toolkit for Chemical Kinetics, Thermodynamics, and Transport Processes"
+  authors:
+  - family-names: Goodwin
+    given-names: David G.
+  - family-names: Moffat
+    given-names: Harry K.
+    orcid: https://orcid.org/0000-0003-0713-2295
+  - family-names: Schoegl
+    given-names: Ingmar
+    orcid: https://orcid.org/0000-0001-5604-5142
+  - family-names: Speth
+    given-names: Raymond L.
+    orcid: https://orcid.org/0000-0002-8941-4554
+  - family-names: Weber
+    given-names: Bryan W.
+    orcid: https://orcid.org/0000-0003-0815-9270
+  # Latest upstream release preceding the fork base (a6a341edf, 3.2.0a4).
+  version: "3.1.0"
+  doi: 10.5281/zenodo.14455267
+  date-released: 2024-12-14
+  repository-code: "https://github.com/Cantera/cantera"
